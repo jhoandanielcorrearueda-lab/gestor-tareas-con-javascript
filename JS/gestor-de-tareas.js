@@ -3,9 +3,9 @@ const mensajeError = document.getElementById ("mensajeError");
 const btnAgregar = document.getElementById ("btnAgregar");
 const inputActividad = document.getElementById ("actividadInput");
 const listaActividades = document.getElementById ("listaActividades");
-const mensajeVacio = document.getElementById ("mensajeVacio")
+const mensajeVacio = document.getElementById ("mensajeVacio");
 
-document.getElementById ("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent =new Date().getFullYear();
 const listaTotalActividades = document.getElementById ("listaTotalActividades");
 const listaTotalActividadesRealizadas = document.getElementById ("listaTotalActividadesRealizadas");
 const listaTotalActividadesPendientes = document.getElementById ("listaTotalActividadesPendientes");
@@ -14,7 +14,7 @@ btnAgregar.addEventListener("click", agregarActividad);
 
 inputActividad.addEventListener ("keypress", function(evento) {
     if (event.key === "Enter") {
-        agregarActividad(); 
+        agregarActividad();  
     }
 });
 
@@ -95,4 +95,9 @@ function actualizarContadores(){
     listaTotalActividadesPendientes.textContent= pendientes;
 
     //Mostrar 
+    if (total === 0){
+        mensajeVacio.style.display = "block";
+    } else {
+        mensajeVacio.style.display = "none";
+    }
 }
